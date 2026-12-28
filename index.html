@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>星海の祈り — Prayers of the Eternal Tide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="ゲームフィールド"></canvas>
+
+    <header class="hud">
+      <div class="brand"><span class="brand-mark">✦</span><div><b>星海の祈り</b><small>永遠なる潮の祈り</small></div></div>
+      <div class="hud-right"><span id="location">水晶港</span><button id="menuBtn" aria-label="メニュー">☰</button></div>
+    </header>
+
+    <aside id="quest" class="quest"><div class="quest-kicker">現在の旅路</div><b id="questTitle">選ばれし旅人</b><p id="questText">灯台の導師と話せ</p></aside>
+
+    <div id="toast" class="toast"></div>
+
+    <section id="dialogue" class="dialogue hidden" role="dialog">
+      <div class="speaker" id="speaker"></div>
+      <p id="dialogueText"></p>
+      <div class="dialogue-next">次へ <kbd>▶</kbd></div>
+    </section>
+
+    <nav class="touch-controls" aria-label="移動操作">
+      <div class="dpad">
+        <button data-dir="up" class="up">▲</button><button data-dir="left" class="left">◀</button>
+        <button data-dir="down" class="down">▼</button><button data-dir="right" class="right">▶</button>
+      </div>
+      <button id="actionBtn" class="action"><span>話す</span></button>
+    </nav>
+
+    <div id="battle" class="battle hidden">
+      <div class="battle-sky"><div class="battle-sun"></div><div class="enemy-shadow"></div><div id="enemy" class="enemy"><div class="enemy-horns"></div><div class="enemy-core"></div></div></div>
+      <div class="battle-ui">
+        <div class="party-status">
+          <div class="status-card active"><div><b>カイ</b><small>Lv.<span id="level">1</span></small></div><div class="hpbar"><i id="hpBar"></i></div><em id="hpText">HP 120/120</em></div>
+          <div class="status-card"><div><b>リオ</b><small>Lv.<span id="level2">1</span></small></div><div class="hpbar"><i id="mpBar"></i></div><em id="mpText">AP 24/24</em></div>
+        </div>
+        <div id="battleLog" class="battle-log">深海獣が現れた！</div>
+        <div id="battleActions" class="battle-actions">
+          <button data-action="attack">剣 <small>通常攻撃</small></button>
+          <button data-action="skill">流剣 <small>18AP</small></button>
+          <button data-action="magic">癒水 <small>12AP</small></button>
+          <button data-action="item">霊薬 <small id="potions">×2</small></button>
+          <button data-action="guard">防御</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="menu" class="menu hidden">
+      <div class="menu-panel">
+        <button class="close" id="closeMenu">×</button>
+        <h2>旅の記録</h2>
+        <div class="tabs"><button class="tab active" data-tab="party">パーティ</button><button class="tab" data-tab="sphere">星盤</button><button class="tab" data-tab="system">記録</button></div>
+        <div id="menuContent"></div>
+      </div>
+    </div>
+
+    <section id="title" class="title-screen">
+      <div class="title-stars"></div>
+      <div class="title-orb"><span>✦</span></div>
+      <p class="title-eyebrow">A JOURNEY BEYOND THE TIDE</p>
+      <h1>星海の祈り</h1>
+      <p class="subtitle">永遠なる潮の祈り</p>
+      <button id="startBtn">旅を始める</button>
+      <small>NEW STORY • ORIGINAL FANTASY RPG</small>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
